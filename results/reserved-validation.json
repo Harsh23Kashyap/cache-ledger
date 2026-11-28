@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "scope": "Saved-bank integrity and independent causal/count reconstruction passed. Native parity is a separate required primary floor; failed parity remains inconclusive and does not replace original outputs.",
+  "split": "reserved",
+  "freeze_sha256": "6795556856de107e14a740f0f3c2da3861ca7ea1eb5fe86863778dd708ace10f",
+  "bank_manifest_sha256": "35690968ce095da2e2e2f3f4b486647ba7598b9ee97cf49b694bba7ec91e8964",
+  "replay_sha256": "c901b2cbf5bd31b42a49a9dee8decef664b2bec23200a960886f5e405334fad6",
+  "bank_validation_sha256": "3ac1de68efe6973a092c2ee2907a39b5fd25b2810cc5d1079bdbad8377adde48",
+  "causal_validation_sha256": "cdb8029b3f151ba185d9ffb8cbc7226fee8c80498d71c14eb4ba11bb98b1c9f1",
+  "native_validation_sha256": "9c060b6706e2c36b6c702d18ea799efff6a014b027d34fdcb5806bda54c47813",
+  "native_parity_passed": true,
+  "native_validation": {
+    "split": "reserved",
+    "freeze_sha256": "6795556856de107e14a740f0f3c2da3861ca7ea1eb5fe86863778dd708ace10f",
+    "bank_manifest_sha256": "35690968ce095da2e2e2f3f4b486647ba7598b9ee97cf49b694bba7ec91e8964",
+    "native_recheck_plan_sha256": "c3975887063403e11ce5480a6c86514a1c054b3c9eb03f783967defe98e056c7",
+    "artifact_manifest_sha256": "3bb63b6cc1dedf03fe917f72cb45b7c7cd32006eed1fe219609a3fbaa4c46faa",
+    "planned_keys": [
+      "01a792163fae187a63cb296d1ef04003e4d36a8ab18374fb36d86263985ec30b",
+      "0263ed58676c7e5243e09b5997c0edfdaf89d96d42ec964813e64bb3fc269077"
+    ],
+    "started_receipt_sha256": "b5a85a925094d3eb3146bceae5a2e7d963cdc2fff71dfaf6fa70e061199dfab7",
+    "records": [
+      {
+        "answer_input_sha256": "01a792163fae187a63cb296d1ef04003e4d36a8ab18374fb36d86263985ec30b",
+        "original_answer_status": "complete",
+        "answer_validation_attempts": 1,
+        "attribution_validation_attempts": 1,
+        "answer_generation_calls": 1,
+        "attribution_forwards": 1,
+        "errors": [],
+        "answer_cost": {
+          "transformer_forward_calls": 16,
+          "transformer_forward_input_tokens": 250,
+          "shared_machine_seconds": 0.6974186669999654,
+          "nonfinite_next_token_logits": []
+        },
+        "generated_token_ids": [
+          34,
+          24,
+          24,
+          1150,
+          23,
+          20,
+          7099,
+          33,
+          7064,
+          36,
+          21,
+          16,
+          21,
+          15,
+          151645
+        ],
+        "generated_tokens_equal": true,
+        "attribution_cost": {
+          "transformer_forward_calls": 1,
+          "transformer_forward_input_tokens": 561,
+          "shared_machine_seconds": 0.16668962499988993,
+          "nonfinite_next_token_logits": []
+        },
+        "candidate_logits": {
+          "A": 18.55271339416504,
+          "B": 18.861080169677734,
+          "C": 19.125574111938477,
+          "D": 18.101394653320312,
+          "E": 17.851486206054688,
+          "F": 17.688554763793945,
+          "G": 16.99826431274414,
+          "H": 16.841062545776367,
+          "I": 16.98688316345215,
+          "J": 17.725997924804688,
+          "K": 17.23598289489746,
+          "L": 17.668901443481445,
+          "M": 17.774797439575195,
+          "N": 16.87637710571289,
+          "O": 16.64203643798828,
+          "P": 15.648015975952148
+        },
+        "original_attribution_status": "complete",
+        "maximum_absolute_logit_difference": 0.0,
+        "logits_within_tolerance": true,
+        "selected_label": "C",
+        "selected_label_equal": true,
+        "passed": true
+      },
+      {
+        "answer_input_sha256": "0263ed58676c7e5243e09b5997c0edfdaf89d96d42ec964813e64bb3fc269077",
+        "original_answer_status": "complete",
+        "answer_validation_attempts": 1,
+        "attribution_validation_attempts": 0,
+        "answer_generation_calls": 1,
+        "attribution_forwards": 0,
+        "errors": [],
+        "answer_cost": {
+          "transformer_forward_calls": 4,
+          "transformer_forward_input_tokens": 243,
+          "shared_machine_seconds": 0.115339332999838,
+          "nonfinite_next_token_logits": []
+        },
+        "generated_token_ids": [
+          1861,
+          73078,
+          151645
+        ],
+        "generated_tokens_equal": true,
+        "attribution_not_requested_reason": "answer_ineligible",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "scope": "Separate validation inference, not study-bank or counterfactual-policy calls",
+    "validation_answer_generation_calls": 2,
+    "validation_attribution_forwards": 1,
+    "validation_logical_model_invocations": 3,
+    "validation_transformer_forward_calls": 21,
+    "validation_transformer_forward_input_tokens": 1054,
+    "validation_shared_machine_seconds": 0.9794476249996933,
+    "attempt_receipts": [
+      {
+        "file": "01a792163fae187a63cb296d1ef04003e4d36a8ab18374fb36d86263985ec30b.finished.json",
+        "sha256": "2815d80234cb999d33c46d79a7e836acf7a57a1aa49fb2caf08fff5eef9bcc7c"
+      },
+      {
+        "file": "01a792163fae187a63cb296d1ef04003e4d36a8ab18374fb36d86263985ec30b.started.json",
+        "sha256": "51b4346e3bdd13abf222e22012642d2504d44f91ecfff2bda8a98511cb45cb6a"
+      },
+      {
+        "file": "0263ed58676c7e5243e09b5997c0edfdaf89d96d42ec964813e64bb3fc269077.finished.json",
+        "sha256": "b3ae9a3f8ed5d9ace31f7ed9f6a3ec526deb256e16df29b368ef3cc1dfa81ea1"
+      },
+      {
+        "file": "0263ed58676c7e5243e09b5997c0edfdaf89d96d42ec964813e64bb3fc269077.started.json",
+        "sha256": "e611a8803e7504924a3cdea858ed4f13513eac3ae05c6e64d20c0e9f58e49d2f"
+      }
+    ]
+  },
+  "answer_records_checked": 224,
+  "attribution_records_checked": 80,
+  "rows_checked": 1344
+}

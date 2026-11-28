@@ -1,0 +1,178 @@
+{
+  "passed": true,
+  "split": "reserved",
+  "freeze_sha256": "6795556856de107e14a740f0f3c2da3861ca7ea1eb5fe86863778dd708ace10f",
+  "bank_manifest_sha256": "35690968ce095da2e2e2f3f4b486647ba7598b9ee97cf49b694bba7ec91e8964",
+  "answer_records_checked": 224,
+  "attribution_records_checked": 80,
+  "attribution_skips_checked": 16,
+  "format_valid_nontruncated_answers": 224,
+  "attribution_failed_records": 0,
+  "cost_recounted": {
+    "answer_generation_attempts": 224,
+    "answer_generation_calls": 224,
+    "attribution_attempts": 80,
+    "attribution_forwards": 80,
+    "transformer_forward_calls": 6590,
+    "transformer_forward_input_tokens": 101706,
+    "prompt_tokens": 95420,
+    "generated_tokens": 6286,
+    "shared_machine_seconds": 133.25054156799956,
+    "logical_model_invocations": 304
+  },
+  "post_run_correction": {
+    "original_strict_validator_failed": true,
+    "original_failure_receipt_sha256": "d48ab0fd93943aa64a09bb83c14b5981786852a0406336e6279b508010fbe46a",
+    "original_frozen_checker_sha256": "dbe86132bb473a696d146ae64521f400a9c9485eae292f3aab62d596f91f5560",
+    "original_freeze_unchanged": true,
+    "post_run_correction": true,
+    "model_outputs_rerun_or_modified_by_this_check": false,
+    "endpoint_analysis_performed_by_this_check": false
+  },
+  "decoding_observation_certificate": {
+    "kind": "post-run-decoding-default-resolution-v1",
+    "source_sha256": {
+      "transformers.generation.configuration_utils": "11bb4fbae3c4562442af2286be4a2c33910aefe268a9a340b6a9605a8585af4d",
+      "transformers.generation.utils": "d8f22301fc9ba6ff469ba9d56fa908dc48eed557fa60358e382e4beedd3ff3bd"
+    },
+    "requested_generation_config_sha256": "c6a540dea2b1f8ead0cd5034e26bf61d461ed49aa89ed161da60e7d0c28465e2",
+    "model_generation_defaults_sha256": "1856551abe274702e657dae42de8fe4f77c3badf078e3af8cc2d23720b9404bc",
+    "effective_generation_config_sha256": "78399570d2f325f07ca8f493b801bf22ed443ff97810cd7704b608a4106e9643",
+    "effective_generation_config": {
+      "max_length": 20,
+      "max_new_tokens": 256,
+      "min_length": 0,
+      "min_new_tokens": null,
+      "early_stopping": false,
+      "max_time": null,
+      "stop_strings": null,
+      "do_sample": false,
+      "num_beams": 1,
+      "use_mtp": null,
+      "use_cache": true,
+      "cache_implementation": null,
+      "cache_config": null,
+      "max_cache_len": null,
+      "temperature": 1.0,
+      "top_k": 50,
+      "top_p": 1.0,
+      "min_p": null,
+      "top_h": null,
+      "typical_p": 1.0,
+      "epsilon_cutoff": 0.0,
+      "eta_cutoff": 0.0,
+      "repetition_penalty": 1.0,
+      "encoder_repetition_penalty": 1.0,
+      "length_penalty": 1.0,
+      "no_repeat_ngram_size": 0,
+      "bad_words_ids": null,
+      "renormalize_logits": null,
+      "forced_bos_token_id": null,
+      "forced_eos_token_id": null,
+      "remove_invalid_values": false,
+      "exponential_decay_length_penalty": null,
+      "suppress_tokens": null,
+      "begin_suppress_tokens": null,
+      "sequence_bias": null,
+      "token_healing": null,
+      "guidance_scale": null,
+      "watermarking_config": null,
+      "num_return_sequences": 1,
+      "output_attentions": null,
+      "output_hidden_states": null,
+      "output_scores": false,
+      "output_logits": null,
+      "return_dict_in_generate": false,
+      "pad_token_id": 151645,
+      "bos_token_id": 151643,
+      "eos_token_id": [
+        151645
+      ],
+      "encoder_no_repeat_ngram_size": 0,
+      "decoder_start_token_id": null,
+      "is_assistant": null,
+      "num_assistant_tokens": 20,
+      "num_assistant_tokens_schedule": "constant",
+      "assistant_confidence_threshold": 0.4,
+      "prompt_lookup_num_tokens": null,
+      "max_matching_ngram_size": null,
+      "assistant_early_exit": null,
+      "assistant_lookbehind": 10,
+      "target_lookbehind": 10,
+      "assistant_ensemble_weight": null,
+      "speculation_type": null,
+      "compile_config": null,
+      "disable_compile": null,
+      "continuous_batching_config": null,
+      "low_memory": null,
+      "penalty_alpha": null,
+      "dola_layers": null,
+      "diversity_penalty": 0.0,
+      "num_beam_groups": 1,
+      "constraints": null,
+      "force_words_ids": null,
+      "prefill_chunk_size": null,
+      "_from_model_config": true,
+      "transformers_version": "5.24.1"
+    },
+    "resolution_order": "explicit requested config, loaded frozen config.json defaults, Transformers global defaults",
+    "effective_mode": "GREEDY_SEARCH",
+    "effective_num_beams": 1,
+    "effective_num_return_sequences": 1,
+    "files_checked": [
+      {
+        "file": "config.json",
+        "bytes": 659,
+        "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45"
+      },
+      {
+        "file": "merges.txt",
+        "bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      },
+      {
+        "file": "model.safetensors",
+        "bytes": 988097824,
+        "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+      },
+      {
+        "file": "tokenizer.json",
+        "bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      {
+        "file": "tokenizer_config.json",
+        "bytes": 7305,
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+      },
+      {
+        "file": "vocab.json",
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    ],
+    "optional_generation_config_present": false,
+    "post_run_limitation": "The optional generation_config.json absence was observed after the development run; its absence was not separately hashed before generation. The six supplied model/tokenizer files and original records remain bound to the original freeze."
+  },
+  "legacy_cache_flag_observations": {
+    "first_forward_legacy_flag_counts": {
+      "false": 224
+    },
+    "later_forward_legacy_flag_counts": {
+      "false": 6286
+    },
+    "meaning": "The frozen hook inspected the legacy past_key_values keyword. The bound installed API uses cache. These booleans are retained descriptive observations and do not prove cache presence or cache length.",
+    "actual_cache_length_recorded": false
+  },
+  "first_addon_failure_receipt_sha256": "d5b834f53f1c349219810743c5432a8f361a17ef74fecf56d9873cf95baf053d",
+  "second_addon_failure_receipt_sha256": "8b826aa7380909267a31b0146981c659ded8e130e675baf45953f0fff950bffe",
+  "answer_forward_minus_generated_token_counts": {
+    "1": 224
+  },
+  "addon_sha256": {
+    "scripts/check_bank_observations.py": "dd72093e7cd88ec1a0ca5bf08f3feb532b005f5579852fd8f247500da1e8930b",
+    "tests/test_bank_observations.py": "6c38e63e198661a12975b75bbb06f4094afbc3b08ddc10143e4d2843d659e5cc",
+    "AMENDMENTS.md": "8a158b8e8be18a2ac39d18c2cfb930b92d808e30f139d8785b9ad013f891632d"
+  },
+  "scope": "Every saved full/started record, prompt/hash/token decode, finite candidate selection and cost recount. No model replay; fixed native recheck is separate."
+}

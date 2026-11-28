@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "primary_status": "missed",
+  "policy_summaries_checked": 14,
+  "bootstrap_draws_checked": 2000,
+  "slice_counts_checked": 224,
+  "scope": "Independent scalar selection/floors/decision/bootstrap recount. Full native records and causal trajectories have separate bound validation reports.",
+  "analysis_sha256": "e1f37d19a290cfea70e12ff2d54a50f866e8a5d7de103e5b44a5ff15d4c57b92"
+}
