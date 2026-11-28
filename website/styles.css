@@ -35,7 +35,7 @@ body {
   background: var(--vault);
   color: var(--paper);
   font:
-    calc(16px * var(--font-scale))/1.6 Public,
+    calc(16px * var(--font-scale)) / 1.6 Public,
     system-ui,
     sans-serif;
 }
@@ -483,7 +483,7 @@ p + p {
 .field code {
   grid-column: 1/-1;
   font:
-    calc(14px * var(--font-scale))/1.6 ui-monospace,
+    calc(14px * var(--font-scale)) / 1.6 ui-monospace,
     monospace;
   overflow-wrap: anywhere;
 }
@@ -525,7 +525,7 @@ p + p {
 }
 .served-answer {
   font:
-    calc(24px * var(--font-scale))/1.5 Barlow,
+    calc(24px * var(--font-scale)) / 1.5 Barlow,
     system-ui,
     sans-serif;
   overflow-wrap: anywhere;
@@ -582,7 +582,7 @@ pre {
   max-height: 28rem;
   padding: 16px;
   font:
-    calc(14px * var(--font-scale))/1.6 ui-monospace,
+    calc(14px * var(--font-scale)) / 1.6 ui-monospace,
     monospace;
   border: 1px solid #9b8870;
   border-radius: 6px;
@@ -624,7 +624,7 @@ pre {
 }
 .result-number {
   font:
-    600 calc(64px * var(--font-scale))/1.1 Barlow,
+    600 calc(64px * var(--font-scale)) / 1.1 Barlow,
     system-ui,
     sans-serif;
   font-variant-numeric: tabular-nums;
@@ -1125,4 +1125,41 @@ details > h4 {
 .code-wrap > button:hover:not(:disabled) {
   color: var(--ink);
   background: #f6eedf;
+}
+
+/* Source editing is a viewport dialog; an absolutely positioned child cannot size it. */
+#ui-editor-modal {
+  width: 100vw;
+  max-width: none !important;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#ui-editor-modal > div > div:first-child {
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+#ui-editor-modal > div > div:first-child > div {
+  flex-wrap: wrap;
+}
+#ui-editor-modal button {
+  min-height: 44px;
+}
+#ui-edit-bar select {
+  width: auto;
+  max-width: calc(100vw - 40px);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

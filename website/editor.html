@@ -1985,7 +1985,9 @@
     editorContentCache = "",
     editorStylesCache = "";
 
+  let sourceReturnFocus = null;
   function openSourceEditor() {
+    sourceReturnFocus = document.activeElement;
     const content = document.getElementById("ui-content");
     const styleEl = document.getElementById("ui-page-styles");
     editorContentCache = content.innerHTML;
@@ -2003,6 +2005,11 @@
     const modal = document.getElementById("ui-editor-modal");
     modal.close();
     modal.style.display = "none";
+    const target =
+      sourceReturnFocus?.isConnected && sourceReturnFocus.tagName !== "BODY"
+        ? sourceReturnFocus
+        : document.getElementById("edit-btn");
+    target?.focus({ preventScroll: true });
   }
   function switchEditorTab(tab) {
     const area = document.getElementById("editor-area");
