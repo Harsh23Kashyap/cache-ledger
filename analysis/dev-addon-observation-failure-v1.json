@@ -1,0 +1,16 @@
+{
+  "recorded_at_utc": "2026-11-28T14:13:29.662906+00:00",
+  "status": "first_addon_validation_failed",
+  "addon_commit": "befebb5cc32c34c69b0217ad4fc2735b4f9f4518",
+  "files_sha256": {
+    "scripts/check_bank_observations.py": "acf336fd2acd10ccc5f67da15c32d031b7f4ec367823b12c4fcc7b085976e4e2",
+    "tests/test_bank_observations.py": "7ab06d80e7e2ef1a46e87ffbf5c250d3bb9513441f7ab64a7d6d4ce51aa24105",
+    "AMENDMENTS.md": "25e2d1459f3d6451f3a0d4b4d48b25c678d069052ed6047b4897c09b30df750a",
+    "results/dev-bank-observation-validation.log": "22a64a904a9188100535936fb7279777906cdca4c33b3b9f4e84202207ff756f"
+  },
+  "failure": "single_sequence_trace incorrectly required legacy past_key_values_present to be false on prefill and true thereafter",
+  "finding": "Installed generation/model API uses cache, while the frozen hook inspected only the old past_key_values keyword; all recorded flags are descriptive only",
+  "endpoint_counts_or_control_inspected": false,
+  "model_rerun": false,
+  "original_frozen_files_changed": false
+}

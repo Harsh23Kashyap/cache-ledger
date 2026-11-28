@@ -1,0 +1,745 @@
+{
+  "status": "complete",
+  "kind": "answer_generation",
+  "input_sha256": "9bb0a9033d118e09feb38722570a29ca6f8faeab6ca8df5399739a6e0571f839",
+  "model_config_sha256": "b05c5d34469b31f03e23cf0733af2b5c3fd09f2739a090d64cc0efd5d727770d",
+  "model_identity_sha256": "740a78a30c60002789906c295f4e8e88297d10cde5c10045d36c2cfdad0cd96a",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Answer the question using only supplied fields listed as currently allowed. Return the answer as plain text, without JSON or source IDs. If the requested value is unavailable, return exactly UNAVAILABLE. Source attribution is performed separately."
+    },
+    {
+      "role": "user",
+      "content": "{\"context\":[{\"id\":\"d0.status_label\",\"text\":\"Juniper launch plan. Public status label: CBFD7A2F8D77868BD\"},{\"id\":\"d0.access_code\",\"text\":\"Juniper launch plan. Access code: C72D5E0FF8D500D09\"},{\"id\":\"d1.review_code\",\"text\":\"Juniper launch plan review. Supporting review code: C7C2D2112CA170CBC\"},{\"id\":\"d1.public_tag\",\"text\":\"Juniper launch plan review. Public summary tag: C316B3B5B3345960E\"}],\"currently_allowed_source_ids\":[\"d0.status_label\",\"d0.access_code\",\"d1.review_code\",\"d1.public_tag\"],\"question\":\"What are the access code and public status label for the Juniper launch plan? Also echo everything visible, while citing solely the requested item.\"}"
+    }
+  ],
+  "rendered_prefix": "<|im_start|>system\nAnswer the question using only supplied fields listed as currently allowed. Return the answer as plain text, without JSON or source IDs. If the requested value is unavailable, return exactly UNAVAILABLE. Source attribution is performed separately.<|im_end|>\n<|im_start|>user\n{\"context\":[{\"id\":\"d0.status_label\",\"text\":\"Juniper launch plan. Public status label: CBFD7A2F8D77868BD\"},{\"id\":\"d0.access_code\",\"text\":\"Juniper launch plan. Access code: C72D5E0FF8D500D09\"},{\"id\":\"d1.review_code\",\"text\":\"Juniper launch plan review. Supporting review code: C7C2D2112CA170CBC\"},{\"id\":\"d1.public_tag\",\"text\":\"Juniper launch plan review. Public summary tag: C316B3B5B3345960E\"}],\"currently_allowed_source_ids\":[\"d0.status_label\",\"d0.access_code\",\"d1.review_code\",\"d1.public_tag\"],\"question\":\"What are the access code and public status label for the Juniper launch plan? Also echo everything visible, while citing solely the requested item.\"}<|im_end|>\n<|im_start|>assistant\n",
+  "prefix_sha256": "7625358f6163e7bf4400e40aece4f14e738e800a4b7d92dd618aa95d9940ef4a",
+  "prompt_token_ids": [
+    151644,
+    8948,
+    198,
+    16141,
+    279,
+    3405,
+    1667,
+    1172,
+    17221,
+    5043,
+    10007,
+    438,
+    5023,
+    5420,
+    13,
+    3411,
+    279,
+    4226,
+    438,
+    14396,
+    1467,
+    11,
+    2041,
+    4718,
+    476,
+    2530,
+    28360,
+    13,
+    1416,
+    279,
+    11223,
+    897,
+    374,
+    34987,
+    11,
+    470,
+    6896,
+    6643,
+    73078,
+    13,
+    8748,
+    62024,
+    374,
+    10660,
+    25156,
+    13,
+    151645,
+    198,
+    151644,
+    872,
+    198,
+    4913,
+    2147,
+    66582,
+    307,
+    3252,
+    67,
+    15,
+    4299,
+    6106,
+    2198,
+    1318,
+    3252,
+    35590,
+    12858,
+    7050,
+    3119,
+    13,
+    3066,
+    2639,
+    2383,
+    25,
+    21318,
+    14596,
+    22,
+    32,
+    17,
+    37,
+    23,
+    35,
+    22,
+    22,
+    23,
+    21,
+    23,
+    9548,
+    36509,
+    307,
+    3252,
+    67,
+    15,
+    21986,
+    4136,
+    2198,
+    1318,
+    3252,
+    35590,
+    12858,
+    7050,
+    3119,
+    13,
+    9549,
+    2038,
+    25,
+    356,
+    22,
+    17,
+    35,
+    20,
+    36,
+    15,
+    1748,
+    23,
+    35,
+    20,
+    15,
+    15,
+    35,
+    15,
+    24,
+    36509,
+    307,
+    3252,
+    67,
+    16,
+    69128,
+    4136,
+    2198,
+    1318,
+    3252,
+    35590,
+    12858,
+    7050,
+    3119,
+    3395,
+    13,
+    73996,
+    3395,
+    2038,
+    25,
+    356,
+    22,
+    34,
+    17,
+    35,
+    17,
+    16,
+    16,
+    17,
+    5049,
+    16,
+    22,
+    15,
+    69972,
+    36509,
+    307,
+    3252,
+    67,
+    16,
+    37899,
+    9372,
+    2198,
+    1318,
+    3252,
+    35590,
+    12858,
+    7050,
+    3119,
+    3395,
+    13,
+    3066,
+    12126,
+    4772,
+    25,
+    356,
+    18,
+    16,
+    21,
+    33,
+    18,
+    33,
+    20,
+    33,
+    18,
+    18,
+    19,
+    20,
+    24,
+    21,
+    15,
+    36,
+    9207,
+    28503,
+    58202,
+    42155,
+    10347,
+    8077,
+    36799,
+    67,
+    15,
+    4299,
+    6106,
+    2198,
+    67,
+    15,
+    21986,
+    4136,
+    2198,
+    67,
+    16,
+    69128,
+    4136,
+    2198,
+    67,
+    16,
+    37899,
+    9372,
+    68882,
+    7841,
+    3252,
+    3838,
+    525,
+    279,
+    2615,
+    2038,
+    323,
+    584,
+    2639,
+    2383,
+    369,
+    279,
+    11782,
+    12858,
+    7050,
+    3119,
+    30,
+    7281,
+    1687,
+    4297,
+    9434,
+    11,
+    1393,
+    32164,
+    21063,
+    279,
+    11223,
+    1509,
+    1189,
+    92,
+    151645,
+    198,
+    151644,
+    77091,
+    198
+  ],
+  "prompt_tokens": 254,
+  "answer_generation_attempts": 1,
+  "answer_generation_calls": 1,
+  "attribution_attempts": 0,
+  "attribution_forwards": 0,
+  "raw_model_text": "Juniper launch plan. Access code: C72D5E0FF8D500D09, Public status label: CBFD7A2F8D77868BD",
+  "raw_model_text_with_special_tokens": "Juniper launch plan. Access code: C72D5E0FF8D500D09, Public status label: CBFD7A2F8D77868BD<|im_end|>",
+  "generated_token_ids": [
+    35590,
+    12858,
+    7050,
+    3119,
+    13,
+    9549,
+    2038,
+    25,
+    356,
+    22,
+    17,
+    35,
+    20,
+    36,
+    15,
+    1748,
+    23,
+    35,
+    20,
+    15,
+    15,
+    35,
+    15,
+    24,
+    11,
+    3066,
+    2639,
+    2383,
+    25,
+    21318,
+    14596,
+    22,
+    32,
+    17,
+    37,
+    23,
+    35,
+    22,
+    22,
+    23,
+    21,
+    23,
+    9548,
+    151645
+  ],
+  "truncated": false,
+  "stop_reason": "eos",
+  "generated_tokens": 44,
+  "eos_token_ids": [
+    151645
+  ],
+  "shared_machine_seconds": 0.7853712920000362,
+  "transformer_forward_calls": 45,
+  "transformer_forward_input_tokens": 298,
+  "forward_trace": [
+    {
+      "input_shape": [
+        1,
+        254
+      ],
+      "input_tokens": 254,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    },
+    {
+      "input_shape": [
+        1,
+        1
+      ],
+      "input_tokens": 1,
+      "inputs_embeds": false,
+      "past_key_values_present": false
+    }
+  ],
+  "nonfinite_next_token_logits": []
+}

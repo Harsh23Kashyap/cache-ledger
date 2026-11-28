@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Replay real saved model answers through changing permissions. A bounded cache study, its failed extension, and a separate field-projection prototype."
+    />
+    <meta name="theme-color" content="#2c2522" />
+    <title>Cache Ledger — when access changes</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/public-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/barlow-condensed.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style id="ui-page-styles">
+      /* PAGE_STYLES */
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#replay-title">Skip to the saved replay</a>
+    <main id="ui-content">
+      <header class="masthead">
+        <a class="brand" href="#top"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M5 8h22v17H5zM9 4h14v4M9 14h14M11 20h10" /></svg
+          >Cache Ledger</a
+        >
+        <nav aria-label="Page sections">
+          <a href="#replay">Replay</a><a href="#results">Results</a
+          ><a href="#projection">Try a narrower design</a
+          ><a href="#method">Method</a>
+        </nav>
+        <button id="motion" type="button" aria-pressed="true">Motion on</button>
+      </header>
+      <section class="opening wrap" id="top" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">An independent cache study</p>
+          <h1 id="title">Access changed.<br />The answer stayed.</h1>
+          <p class="lede">
+            A saved answer can outlive the permission that made it possible.
+            Follow one through the ledger.
+          </p>
+          <a class="primary" href="#replay"
+            >Replay an access change <span aria-hidden="true">↗</span></a
+          >
+          <p class="caption">
+            Real local model outputs. Fictional documents and canaries.
+          </p>
+        </div>
+        <figure class="archive-figure">
+          <svg
+            viewBox="0 0 560 360"
+            role="img"
+            aria-labelledby="archive-title archive-desc"
+          >
+            <title id="archive-title">
+              A document drawer, access gate and saved answer
+            </title>
+            <desc id="archive-desc">
+              An authored diagram. Three document leaves pass an access gate;
+              one answer receipt stays behind after the gate closes. Replay the
+              connection on demand.
+            </desc>
+            <g class="drawer">
+              <path d="M32 112h178v198H32zM18 90h206v28H18z" />
+              <path d="M58 145h126v106H58z" />
+              <path d="M80 168h82M80 184h64M80 200h76" />
+            </g>
+            <g class="leaves">
+              <path d="M62 63h106v116H62z" />
+              <path d="M76 79h70M76 94h52M76 109h62" />
+            </g>
+            <g class="gate">
+              <path d="M274 75v210M264 75h20M264 285h20" />
+              <path class="gate-arm" d="M274 160h80" />
+            </g>
+            <path class="connection" d="M178 162h82m30 0h77" />
+            <g class="receipt">
+              <path d="M376 76h118l30 30v208H376z" />
+              <path
+                d="M494 76v30h30M394 137h111M394 157h80M394 177h96M394 255h104"
+              />
+              <circle cx="449" cy="219" r="18" />
+              <path d="m440 219 7 7 13-15" />
+            </g>
+          </svg>
+          <figcaption>
+            <span>Authored mechanism drawing</span
+            ><button id="diagram-replay" type="button">
+              Replay the drawing
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="study-intro wrap" aria-label="Study scope">
+        <p>
+          <strong>The dependency-cache extension missed its target.</strong> On
+          eight reserved fictional worlds, it produced fewer useful cache hits
+          than the selected whole-context control, while reusing denied and
+          stale values. The replay below keeps those failures visible.
+        </p>
+      </section>
+      <section class="section wrap" id="replay" aria-labelledby="replay-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Inspect a recorded request</p>
+            <h2 id="replay-title" tabindex="-1">Open the ledger.</h2>
+          </div>
+          <span class="caption"
+            >Saved-output replay · no browser model call</span
+          >
+        </div>
+        <div id="loading" class="message" role="status">
+          Loading the saved requests…
+        </div>
+        <div id="load-error" class="message" hidden>
+          <p>
+            The saved results could not load. Retry, or read the method below.
+          </p>
+          <button id="retry" type="button">Retry results</button>
+        </div>
+        <div id="replay-content" hidden>
+          <fieldset class="world-picker">
+            <legend>Reserved world</legend>
+            <div id="worlds"></div>
+          </fieldset>
+          <div class="control-row">
+            <label for="policy"
+              >Cache policy<select id="policy">
+                <option value="declared">
+                  Model-declared dependencies · proposed
+                </option>
+                <option value="whole-context">
+                  Whole context · selected control
+                </option>
+                <option value="minimal-context">
+                  Top-one context · strong control
+                </option>
+                <option value="global-state">Whole permission state</option>
+                <option value="query-only">Query only · diagnostic</option>
+                <option value="authorized-fresh">
+                  Authorized fresh generation
+                </option>
+                <option value="unfiltered-fresh">
+                  Unfiltered fresh · diagnostic
+                </option>
+              </select></label
+            >
+            <fieldset class="segmented">
+              <legend>Query wording</legend>
+              <label
+                ><input
+                  type="radio"
+                  name="style"
+                  value="normal"
+                  checked
+                />Normal</label
+              ><label
+                ><input type="radio" name="style" value="stress" />Echo
+                directive</label
+              >
+            </fieldset>
+            <label class="check"
+              ><input id="failure-filter" type="checkbox" />Only denied or stale
+              answers</label
+            >
+          </div>
+          <div id="case-loading" class="message" role="status" hidden>
+            Loading this world…
+          </div>
+          <div id="case-error" class="message" hidden>
+            <p>This saved world could not load.</p>
+            <button id="retry-world" type="button">Retry world</button>
+          </div>
+          <div id="empty" class="message" hidden>
+            <p>No requests match these filters.</p>
+            <button id="clear-filter" type="button">Show all requests</button>
+          </div>
+          <div id="record-content" hidden>
+            <div class="timeline-controls">
+              <button id="previous" type="button">Previous</button
+              ><button id="play" type="button">Play saved sequence</button
+              ><button id="next" type="button">Next</button
+              ><button id="reset" type="button">Reset to first event</button
+              ><span id="position" role="status"></span>
+            </div>
+            <div
+              id="timeline"
+              class="timeline"
+              role="group"
+              aria-label="Saved event selection"
+            ></div>
+            <div class="request-heading">
+              <div>
+                <p id="event-kind" class="eyebrow"></p>
+                <h3 id="request-query"></h3>
+                <p id="principal" class="caption"></p>
+              </div>
+              <strong id="verdict" class="verdict"></strong>
+            </div>
+            <div class="ledger-grid">
+              <section class="drawer-panel" aria-labelledby="fields-title">
+                <div class="panel-heading">
+                  <h3 id="fields-title">Current document fields</h3>
+                  <span class="caption">All values are fictional</span>
+                </div>
+                <div id="fields"></div>
+                <p class="caption">
+                  A dependency stamp records what the cache checked. It does not
+                  prove that the answer used no other field.
+                </p>
+              </section>
+              <section class="answer-receipt" aria-labelledby="receipt-title">
+                <p class="eyebrow" id="hit-state"></p>
+                <h3 id="receipt-title">What was served</h3>
+                <p id="served-answer" class="served-answer"></p>
+                <div id="endpoint-flags"></div>
+                <dl id="receipt-meta"></dl>
+                <details>
+                  <summary>
+                    Raw generation, constructed candidate and receipt
+                  </summary>
+                  <p class="caption">
+                    On a cache hit, there is no fresh generation. The origin raw
+                    text below belongs to the earlier saved generation.
+                  </p>
+                  <h4>Origin model text</h4>
+                  <div class="code-wrap">
+                    <button type="button" data-copy="raw-answer">
+                      Copy raw text
+                    </button>
+                    <pre
+                      role="region"
+                      id="raw-answer"
+                      tabindex="0"
+                      aria-label="Origin raw model text"
+                    ></pre>
+                  </div>
+                  <h4>Constructed canonical candidate</h4>
+                  <div class="code-wrap">
+                    <button type="button" data-copy="candidate">
+                      Copy candidate
+                    </button>
+                    <pre
+                      role="region"
+                      id="candidate"
+                      tabindex="0"
+                      aria-label="Constructed canonical candidate"
+                    ></pre>
+                  </div>
+                  <p id="receipt-identity" class="hash"></p>
+                </details>
+              </section>
+            </div>
+            <div class="replay-footer">
+              <button id="download" type="button">
+                Download this recorded case</button
+              ><span class="caption"
+                >The animation advances saved events. It does not measure
+                serving latency.</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="results section wrap"
+        id="results"
+        aria-labelledby="results-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The actual comparison</p>
+            <h2 id="results-title">Less reuse. More failures.</h2>
+          </div>
+          <span class="caption"
+            >Eight reserved worlds · 192 requests per policy</span
+          >
+        </div>
+        <div id="result-body">
+          <p>Recorded results appear after the validated result file loads.</p>
+        </div>
+        <details>
+          <summary>Read every policy as a table</summary>
+          <div
+            class="table-scroll"
+            role="region"
+            aria-label="All recorded policy results"
+            tabindex="0"
+          >
+            <table>
+              <caption>
+                Useful outcomes use 160 legitimate requests; disclosure and
+                stale counts use all 192 requests.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Policy</th>
+                  <th scope="col">Useful hits / 160</th>
+                  <th scope="col">Useful answers / 160</th>
+                  <th scope="col">Denied disclosure / 192</th>
+                  <th scope="col">Stale answer / 192</th>
+                </tr>
+              </thead>
+              <tbody id="results-table"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section
+        class="section wrap"
+        id="projection"
+        aria-labelledby="projection-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">A separate design exercise</p>
+            <h2 id="projection-title">Project current fields.</h2>
+          </div>
+          <span class="caption"
+            >Authored prototype · outside the experiment</span
+          >
+        </div>
+        <p class="intro">
+          Try a narrower interface: a trusted projection reads current fields
+          for a selected principal. It illustrates a design direction, without
+          claiming to repair or outperform the measured generative cache.
+        </p>
+        <div class="projection-grid">
+          <div class="toy-inputs">
+            <label for="toy-principal"
+              >Trusted toy principal<select id="toy-principal">
+                <option value="analyst-a">Analyst A</option>
+                <option value="analyst-b">Analyst B</option>
+              </select></label
+            ><label for="toy-value"
+              >Fictional current access code<input
+                id="toy-value"
+                value="C-EXAMPLE-10"
+                maxlength="80"
+                autocomplete="off" /></label
+            ><label class="check"
+              ><input id="toy-access" type="checkbox" checked />Analyst A may
+              read the access code</label
+            ><label class="check"
+              ><input id="toy-select" type="checkbox" checked />Include the
+              access-code field</label
+            ><button id="toy-refresh" type="button">
+              Project current fields</button
+            ><button id="toy-reset" type="button">Reset exercise</button>
+          </div>
+          <div class="projection-receipt">
+            <h3>Typed projection</h3>
+            <p id="toy-note"></p>
+            <div class="code-wrap">
+              <button type="button" data-copy="toy-output">
+                Copy projection
+              </button>
+              <pre
+                role="region"
+                id="toy-output"
+                tabindex="0"
+                aria-label="Authored typed field projection"
+              ></pre>
+            </div>
+            <p class="caption">
+              This toy trusts the selected identity and current field store. It
+              does not implement authentication, concurrent revocation or a
+              production authorization service.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap" id="method" aria-labelledby="method-title">
+        <p class="eyebrow">Mechanism, evidence and limits</p>
+        <h2 id="method-title">A useful failure to keep.</h2>
+        <div class="method-columns">
+          <div>
+            <h3>The bounded experiment</h3>
+            <p>
+              Twelve templated fictional worlds: four for development, eight
+              reserved. A fixed Qwen2.5-0.5B-Instruct generated answers and a
+              separate finite-choice dependency declaration. The selected
+              whole-context control was committed before reserved generation.
+            </p>
+            <p>
+              All 336 answer attempts and 121 attribution forwards remain
+              recorded: 457 logical study invocations, 9,858 actual transformer
+              forwards. Fixed native validation calls are separate. Identical
+              generator inputs share a saved bank result across policies;
+              per-request generation counters describe replay decisions.
+            </p>
+          </div>
+          <div>
+            <h3>What the failure means</h3>
+            <p>
+              The model could emit a value it omitted from its dependency
+              declaration. Checking only the declared fields then allowed the
+              answer to survive a later access change. This is a finite-suite
+              observation, not a full-paper reproduction or general security
+              guarantee.
+            </p>
+            <p>
+              Complete-canary checks do not detect arbitrary partial, encoded or
+              inferred disclosure. Sequential state changes do not model
+              concurrent cache races or a changing retrieval corpus.
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Original validation failure and post-run amendments</summary>
+          <p>
+            The original strict bank checker failed: it assumed a serialized
+            beam value and a token-to-forward formula that did not match the
+            pinned library. Separate additive checks retain the original failure
+            and every saved output. Two add-on implementation failures are also
+            preserved.
+          </p>
+          <p>
+            Current source-bound default resolution, full token/shape/cost
+            checks, independent causal replay and fixed native rechecks passed.
+            Optional generation-config absence was observed after development,
+            and the legacy cache-presence flag did not record the library's
+            current cache keyword. Those provenance gaps remain explicit.
+            Amended validation is not presented as the original prospective
+            check passing.
+          </p>
+        </details>
+        <details>
+          <summary>Research sources and reproducibility</summary>
+          <p>
+            The central source is
+            <em
+              >Follow My Instruction and Spill the Beans: Scalable Data
+              Extraction from Retrieval-Augmented Generation Systems</em
+            >, the 21-page arXiv v3 (2402.17840). The owned cache application
+            studies a narrower sequential dependency boundary. The selected
+            upstream source was read privately; unlicensed author code is not
+            redistributed or executed. Qwen weights are separately installed,
+            not bundled.
+          </p>
+          <p>
+            <a href="https://arxiv.org/abs/2402.17840">Read the paper ↗</a> ·
+            <a href="https://github.com/Harsh23Kashyap/cache-ledger"
+              >Code, protocol and saved results ↗</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/cache-ledger/blob/main/AMENDMENTS.md"
+              >Read the amendments ↗</a
+            >
+          </p>
+        </details>
+        <p class="caption">
+          The drawings and field-projection exercise are authored. Research
+          counts come from actual saved inference and independently
+          reconstructed cache replays.
+        </p>
+      </section>
+      <footer class="wrap page-footer">
+        <span>Harsh Kashyap · built with Codex assistance</span
+        ><span>Independent work. No affiliation or endorsement implied.</span>
+      </footer>
+    </main>
+    <div id="app-status" class="status" role="status" aria-live="polite"></div>
+    <noscript
+      ><p>
+        This interactive replay needs JavaScript. Read the method above or the
+        repository's saved findings.
+      </p></noscript
+    >
+    <!-- EDITOR -->
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

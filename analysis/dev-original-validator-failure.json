@@ -1,0 +1,20 @@
+{
+  "recorded_at_utc": "2026-11-28T04:11:38.288608+00:00",
+  "stage": "development after bank generation, before endpoint-count inspection/control choice/reserved generation",
+  "command": "python -m scripts.check_bank --structure inputs --bank results/bank/dev --split dev --out results/dev-bank-validation.json",
+  "exit_code": 1,
+  "original_frozen_checker_sha256": "dbe86132bb473a696d146ae64521f400a9c9485eae292f3aab62d596f91f5560",
+  "freeze_sha256": "6795556856de107e14a740f0f3c2da3861ca7ea1eb5fe86863778dd708ace10f",
+  "bank_manifest_sha256": "551323dd9eb07c84c28a52c351f78f34fe18d2156a4d6bb9bba4ae43ee83e2cc",
+  "failure": {
+    "type": "AssertionError",
+    "source": "scripts/check_bank.py:305",
+    "assertion": "generation[max_new_tokens] ==256 and generation[num_beams] ==1",
+    "observed": {
+      "max_new_tokens": 256,
+      "num_beams": null
+    }
+  },
+  "independent_followup": "Both fixed native rechecks passed exact tokens/labels with zero logit difference; all672causal rows passed. A separate post-run observation checker is under review; original40frozen files and all output bytes remain unchanged.",
+  "additional_invalid_assumption_found_on_review": "The original checker also equates actual forwards to emitted-token count; all actual hook costs must be retained instead of assuming this formula."
+}

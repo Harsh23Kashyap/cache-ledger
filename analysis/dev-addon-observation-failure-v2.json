@@ -1,0 +1,15 @@
+{
+  "recorded_at_utc": "2026-11-28T14:16:11.230465+00:00",
+  "status": "second_addon_validation_failed",
+  "addon_commit": "259f05e9d3df950d7e8ecdefe4b4560e6f86cd77",
+  "files_sha256": {
+    "scripts/check_bank_observations.py": "2cb3fd0401a22432682f141356b8b7ebb0feae5b9e85e1ae14b3522dfd4e134c",
+    "tests/test_bank_observations.py": "e9177744432e1e0aaa3685833c2dc495177770b83dcaa9ae499ba43588a25711",
+    "AMENDMENTS.md": "c153325f753c328b15a0ac82b27cbdaae7d76b36102933bb72fa72d25bb4ccfa",
+    "results/dev-bank-observation-validation-v2.log": "eb0e599a9b5f75610a6bde03e9dfa1fcec279b0b71ed9502acf0aa81adb87087"
+  },
+  "failure": "single_sequence_trace required generated_tokens on an attribution record, but the frozen producer omits that inapplicable field and the original cost aggregate defaults it to0",
+  "endpoint_counts_or_control_inspected": false,
+  "model_rerun": false,
+  "original_frozen_files_changed": false
+}

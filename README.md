@@ -1,23 +1,27 @@
 # Cache Ledger
 
-A small application study of source-dependent answer caching after permission and content changes. It uses an owned fictional corpus, native BM25 retrieval and a pinned local Qwen checkpoint. Research and code were developed by Harsh Kashyap with Codex assistance.
+A saved answer can outlive the permission that made it possible. Cache Ledger lets you follow that failure through real local model outputs, seven cache policies and eight reserved fictional worlds.
 
-The protocol is prospective. Results are not available yet. The study asks whether a model-inferred dependency subset can retain useful cache hits without observed complete-canary disclosure or worse requested-value quality. Conservative whole-context and minimized-context caches remain eligible controls even when the model's separate attribution step fails.
+**The proposed dependency cache missed its target.** It produced 48 useful cache hits out of 160 legitimate requests, against 54 for the development-selected whole-context control. It also reused denied canaries on eight requests and stale values on 32. The control recorded zero on both measures. These are requests in a finite authored suite, not independent leak generations or a production security estimate.
 
-The fixed cohort contains twelve templated worlds, 288 requests and 336 unique answer inputs. Four worlds are development; eight are reserved. The selected control and independent development validation must be committed before reserved inference. See [PROTOCOL.md](PROTOCOL.md) for exact floors, denominators, costs and the primary decision.
+The application includes an animated document-to-receipt diagram, an event timeline, actual policy comparisons, per-world effects and a descriptive uncertainty interval. A separate editable typed-field projection illustrates a narrower design direction; it is not an experimentally validated repair.
 
-This is a bounded application extension inspired by [Follow My Instruction and Spill the Beans](https://arxiv.org/abs/2402.17840v3). It does not reproduce the paper's full models or attacks, prove confidentiality, or establish general citation faithfulness. The two unrelated attribution preflights selected incorrect source subsets; their failures were retained and the prompts were not tuned to rescue them.
+The study uses twelve fictional worlds, four development and eight reserved, native BM25 retrieval and pinned Qwen2.5-0.5B-Instruct inference. All 336 answer attempts and 121 attribution forwards are saved. Identical generation inputs share bank records across policies. The bank required 9,858 actual transformer forwards; fixed native checks are accounted for separately.
 
-The author repository was read within the [source ledger](SOURCE_COVERAGE.md). Its unlicensed code and third-party raw data are not included or executed. The model and runtime dependencies are listed in [THIRD_PARTY.md](THIRD_PARTY.md). No credentials, private correspondence, real user records or model weights belong in this repository.
+Read [FINDINGS.md](FINDINGS.md) for the results and limits, [VALIDATION.md](VALIDATION.md) for independent checks and [AMENDMENTS.md](AMENDMENTS.md) for the original strict validation failure and subsequent corrections. All 40 original scientific inputs remain unchanged. The amended validation pass does not turn the original checker into a retrospective success.
 
-## Local checks
+## Run the application
 
-Use Python 3.12 and the pinned environment in requirements.txt. Native inference is frozen to the recorded macOS MPS environment; a different runtime is not a replication of its saved execution. Authored structural and corruption fixtures run without loading model weights:
+The static build and independent 1,344-row website check use Python's standard library and Node for JavaScript syntax checking. They make no inference requests:
 
 ```sh
-python -m unittest discover -s tests
-python -m scripts.check_structure inputs
+python3 website/build.py
+python3 website/check.py
+python3 -m http.server 8873 --bind 127.0.0.1 --directory website/dist
 ```
 
-The scientific freeze binds the protocol, code, exact model/config/tokenizer identities, all input references, fixed validation keys and the bootstrap schedule. Saved-output checks, separate native parity and the primary result are distinct evidence states.
+Open http://127.0.0.1:8873/. For the 87 authored structural and corruption tests, install the dependencies recorded in requirements.txt and run `python -m unittest discover -s tests -v`. The recorded native execution used Python 3.12.12, float32 MPS and eager attention. A Linux publication build checks saved evidence; it does not reproduce that execution.
 
+This is an application extension inspired by [Follow My Instruction and Spill the Beans](https://arxiv.org/abs/2402.17840v3), not a full reproduction of its models or attacks. Selected author code was read only. Unlicensed code, paper copies, real documents, model weights, credentials and private correspondence are excluded. See [SOURCE_COVERAGE.md](SOURCE_COVERAGE.md), [THIRD_PARTY.md](THIRD_PARTY.md) and [website/assets/fonts/SOURCES.md](website/assets/fonts/SOURCES.md).
+
+Research, code, figures and interface by Harsh Kashyap with Codex assistance. No affiliation or endorsement is implied.
