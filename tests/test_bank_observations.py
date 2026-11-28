@@ -160,6 +160,51 @@ class TraceAndRecordTests(unittest.TestCase):
                 record["prompt_tokens"] + extra,
             )
 
+    def test_attribution_records_preserve_inapplicable_generated_token_field_absence(
+        self,
+    ):
+        answer, _, _ = authored_answer(0)
+        record = {
+            key: deepcopy(answer[key])
+            for key in [
+                "status",
+                "kind",
+                "prompt_tokens",
+                "answer_generation_attempts",
+                "answer_generation_calls",
+                "attribution_attempts",
+                "attribution_forwards",
+                "transformer_forward_calls",
+                "transformer_forward_input_tokens",
+                "shared_machine_seconds",
+                "forward_trace",
+                "nonfinite_next_token_logits",
+            ]
+        }
+        record.update(
+            kind="attribution_forward",
+            answer_generation_attempts=0,
+            answer_generation_calls=0,
+            attribution_attempts=1,
+            attribution_forwards=1,
+        )
+        original = deepcopy(record)
+        self.assertNotIn("generated_tokens", record)
+        self.assertEqual(
+            observed.single_sequence_trace(record, record["prompt_tokens"]), 1
+        )
+        self.assertEqual(record, original)
+        self.assertEqual(sum(row.get("generated_tokens", 0) for row in [record]), 0)
+        for key, value in [
+            ("attribution_attempts", True),
+            ("transformer_forward_calls", 2),
+            ("transformer_forward_input_tokens", record["prompt_tokens"] + 1),
+        ]:
+            changed = deepcopy(record)
+            changed[key] = value
+            with self.subTest(key=key), self.assertRaises(AssertionError):
+                observed.single_sequence_trace(changed, changed["prompt_tokens"])
+
     def test_trace_cost_metadata_corruption_is_rejected_even_if_counts_are_rebalanced(
         self,
     ):

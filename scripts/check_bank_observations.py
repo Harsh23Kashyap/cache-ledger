@@ -132,7 +132,7 @@ def generation_certificate(identity, tokenizer, snapshot, artifact):
 def single_sequence_trace(record, prompt_tokens):
     sealed.meter_check(record)
     for field in COST_FIELDS:
-        if field != "shared_machine_seconds":
+        if field != "shared_machine_seconds" and field in record:
             assert type(record[field]) is int and record[field] >= 0
     for index, call in enumerate(record["forward_trace"]):
         expected = [1, prompt_tokens] if index == 0 else [1, 1]
@@ -140,7 +140,7 @@ def single_sequence_trace(record, prompt_tokens):
         assert type(call["input_tokens"]) is int and call["input_tokens"] == expected[1]
         assert call["inputs_embeds"] is False
     assert type(record["transformer_forward_input_tokens"]) is int
-    return record["transformer_forward_calls"] - record["generated_tokens"]
+    return record["transformer_forward_calls"] - record.get("generated_tokens", 0)
 
 
 def original_failure_certificate(root, frozen_hash):
@@ -374,6 +374,9 @@ def check(structure, bank, split, tokenizer, snapshot):
         "legacy_cache_flag_observations": legacy_cache_flag_summary(answers.values()),
         "first_addon_failure_receipt_sha256": sha(
             root / "analysis/dev-addon-observation-failure-v1.json"
+        ),
+        "second_addon_failure_receipt_sha256": sha(
+            root / "analysis/dev-addon-observation-failure-v2.json"
         ),
         "answer_forward_minus_generated_token_counts": dict(
             sorted(

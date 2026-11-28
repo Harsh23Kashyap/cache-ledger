@@ -33,6 +33,10 @@ The frozen meter inspected `kwargs.get("past_key_values")`. The bound installed 
 
 The second add-on version retains strict boolean types but treats both flag values as descriptive. Its authored fixtures accept either boolean value, reject invalid types, and continue to reject altered shapes, costs, prefixes, decodes and stop records. This additional correction is sealed in a new commit before another check against the same development bank. The first add-on failure remains distinct from the original strict-validator failure.
 
+The second add-on version, commit `259f05e9d3df950d7e8ecdefe4b4560e6f86cd77`, passed the answer checks and then failed on another extra schema assumption: it required `generated_tokens` to exist on attribution-forward records. The frozen producer omits that inapplicable field, and the original aggregate explicitly uses a zero default. The second checker SHA-256 is `2cb3fd0401a22432682f141356b8b7ebb0feae5b9e85e1ae14b3522dfd4e134c`; its preserved log SHA-256 is `eb0e599a9b5f75610a6bde03e9dfa1fcec279b0b71ed9502acf0aa81adb87087`, with receipt `analysis/dev-addon-observation-failure-v2.json`. No endpoint counts or control choice had been computed by that attempt.
+
+The third version restores the original optional-field semantics: present cost counters must have the correct integer type and nonnegative value, required answer/attribution fields retain their original checks, and inapplicable omitted fields contribute zero to the aggregate. An authored attribution-shaped fixture preserves the missing field and rejects changed calls, tokens and boolean counters. This repair changes validation code only and is sealed before its next check; every earlier log and all original model outputs remain intact.
+
 ## Preserved validation boundaries
 
 The two fixed native rechecks separately passed exact token and selected-label agreement, with zero observed attribution-logit difference. The independent causal replay check separately passed all 672 development request rows. Those reports retain their own identities and costs; they do not replace the originally failed strict bank check.
