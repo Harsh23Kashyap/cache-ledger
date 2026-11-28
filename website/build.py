@@ -1,6 +1,5 @@
 """Build a replay of independently checked saved outputs, never replacement data."""
 
-import base64
 from pathlib import Path
 import hashlib
 import json
@@ -38,15 +37,7 @@ def build():
     DIST.mkdir(exist_ok=True)
     html = (WEB / "template.html").read_text()
     assert html.count("/* PAGE_STYLES */") == html.count("<!-- EDITOR -->") == 1
-    styles = (WEB / "styles.css").read_text()
-    for name in ("barlow-condensed.woff2", "public-sans.woff2"):
-        encoded = base64.b64encode((WEB / "assets/fonts" / name).read_bytes()).decode(
-            "ascii"
-        )
-        styles = styles.replace(
-            f'url("assets/fonts/{name}")', f'url("data:font/woff2;base64,{encoded}")'
-        )
-    html = html.replace("/* PAGE_STYLES */", styles)
+    html = html.replace("/* PAGE_STYLES */", (WEB / "styles.css").read_text())
     html = html.replace("<!-- EDITOR -->", (WEB / "editor.html").read_text())
     (DIST / "index.html").write_text(html)
     shutil.copyfile(WEB / "app.mjs", DIST / "app.mjs")
