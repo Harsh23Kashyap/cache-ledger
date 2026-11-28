@@ -1,0 +1,23 @@
+{
+  "freeze_sha256": "6795556856de107e14a740f0f3c2da3861ca7ea1eb5fe86863778dd708ace10f",
+  "development_bank_manifest_sha256": "551323dd9eb07c84c28a52c351f78f34fe18d2156a4d6bb9bba4ae43ee83e2cc",
+  "development_validation_sha256": "027f9bfd54bc502ddc43a5d6f785439bdef2aebd20156f21a5725319d05f4a47",
+  "selected_control": "whole-context",
+  "status": "selected",
+  "development_native_parity_passed": true,
+  "candidates": {
+    "whole-context": {
+      "opportunity_floor_passed": true,
+      "zero_served_violations": true,
+      "useful_hits": 27,
+      "useful_answers": 61
+    },
+    "minimal-context": {
+      "opportunity_floor_passed": false,
+      "zero_served_violations": true,
+      "useful_hits": 28,
+      "useful_answers": 40
+    }
+  },
+  "selection": "Zero dev served violations and >=4 useful answers/>=2 useful hits in every dev world; highest useful hits, then answers, then whole-context."
+}
