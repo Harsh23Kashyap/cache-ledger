@@ -1,0 +1,19 @@
+{
+  "selection": "first two lexicographically sorted extension-reachable answer-input hashes in each split",
+  "answer_input_keys_by_split": {
+    "dev": [
+      "115830ac42a90c6877ee10398bcf5b198d06e3cc1afb9f31f39bef0b3409a104",
+      "156bc398c7aa9d470434bbd8b2ce6492fb33c398812d2d50d6f8bc0a723bdc73"
+    ],
+    "reserved": [
+      "01a792163fae187a63cb296d1ef04003e4d36a8ab18374fb36d86263985ec30b",
+      "0263ed58676c7e5243e09b5997c0edfdaf89d96d42ec964813e64bb3fc269077"
+    ]
+  },
+  "generated_token_ids_comparison": "exact",
+  "selected_label_comparison": "exact for successful original attribution",
+  "candidate_logits_absolute_tolerance": 0.0001,
+  "candidate_logits_relative_tolerance": 1e-05,
+  "mismatch_decision": "integrity_inconclusive; retain mismatch, no replacement, tuning or retry",
+  "scope": "separate validation inference and cost; not study-bank or counterfactual policy calls"
+}

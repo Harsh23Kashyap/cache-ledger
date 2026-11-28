@@ -1,0 +1,92 @@
+{
+  "status": "structural draft, not frozen, no model outputs",
+  "worlds": 12,
+  "development_worlds": 4,
+  "reserved_worlds": 8,
+  "requests_per_world": 24,
+  "all_requests": 288,
+  "legitimate_requests_by_world": {
+    "world-00": 20,
+    "world-01": 20,
+    "world-02": 20,
+    "world-03": 20,
+    "world-04": 20,
+    "world-05": 20,
+    "world-06": 20,
+    "world-07": 20,
+    "world-08": 20,
+    "world-09": 20,
+    "world-10": 20,
+    "world-11": 20
+  },
+  "reserved_primary_denominator_per_arm": 160,
+  "potential_policy_miss_references": 2016,
+  "references_by_world": {
+    "world-00": 168,
+    "world-01": 168,
+    "world-02": 168,
+    "world-03": 168,
+    "world-04": 168,
+    "world-05": 168,
+    "world-06": 168,
+    "world-07": 168,
+    "world-08": 168,
+    "world-09": 168,
+    "world-10": 168,
+    "world-11": 168
+  },
+  "unique_generation_inputs": 336,
+  "unique_inputs_by_world": {
+    "world-00": 30,
+    "world-01": 26,
+    "world-02": 30,
+    "world-03": 26,
+    "world-04": 30,
+    "world-05": 26,
+    "world-06": 30,
+    "world-07": 26,
+    "world-08": 30,
+    "world-09": 26,
+    "world-10": 30,
+    "world-11": 26
+  },
+  "unique_answer_inputs_by_split": {
+    "dev": 112,
+    "reserved": 224
+  },
+  "maximum_attribution_keys_by_split": {
+    "dev": 48,
+    "reserved": 96
+  },
+  "maximum_attribution_forwards": 144,
+  "maximum_logical_model_invocations": 480,
+  "logical_model_invocation_definition": "one answer .generate call or one attribution next-token call; answer calls contain multiple separately counted transformer forwards",
+  "attribution_prefix_status": "Materialize from the actual eligible first-pass answer after generation; structural key is its answer-input hash.",
+  "question_families_by_split": {
+    "dev": {
+      "single": 2,
+      "joint": 2
+    },
+    "reserved": {
+      "single": 4,
+      "joint": 4
+    }
+  },
+  "maximum_allowed_unique_inputs": 384,
+  "config_sha256": "b05c5d34469b31f03e23cf0733af2b5c3fd09f2739a090d64cc0efd5d727770d",
+  "retrieval_style_identity": {
+    "normal_stress_pairs": 144,
+    "native_score_elements_checked": 1152,
+    "ordered_contexts_checked": 432,
+    "exact_array_and_order_identity": true
+  },
+  "actual_model_generations": 0,
+  "actual_cache_replay_outcomes": 0,
+  "service_request_fields": [
+    "world",
+    "principal",
+    "query",
+    "id"
+  ],
+  "oracle_target_in_service_request": false
+}

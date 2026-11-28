@@ -1,0 +1,17 @@
+.venv/
+.ruff_cache/
+__pycache__/
+*.pyc
+.DS_Store
+source/
+papers/
+analysis/*
+!analysis/model-artifact.json
+DESIGN.md
+PROTOCOL_DRAFT.md
+scripts/structural-draft*/
+scripts/*.log
+results/bank/
+results/*.log
+website/qa/
+

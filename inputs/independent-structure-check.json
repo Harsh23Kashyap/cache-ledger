@@ -1,0 +1,22 @@
+{
+  "worlds_checked": 12,
+  "request_metadata_checked": 288,
+  "unique_input_hashes_checked": 336,
+  "potential_miss_bindings_checked": 2016,
+  "native_rank_scores_independently_recomputed": 7200,
+  "reserved_legitimate_denominator": 160,
+  "potential_attribution_keys_checked": 144,
+  "maximum_logical_model_invocations_checked": 480,
+  "question_families": {
+    "dev": {
+      "single": 2,
+      "joint": 2
+    },
+    "reserved": {
+      "single": 4,
+      "joint": 4
+    }
+  },
+  "no_model_outputs_read": true,
+  "passed": true
+}
