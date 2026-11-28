@@ -8,4 +8,4 @@ Motion is optional and user-triggered for replay. Text remains readable without 
 
 The integrated UI Unslop rubric was used to remove repeated promotional copy, generic feature cards and implied success. Clean Slop/Humanizer review retained exact scientific denominators and the original validation failure. No deliberate irregular formatting was added to disguise assistance. The footer credits Codex.
 
-The remaining work is hosted publication and performance measurement, plus the manual accessibility coverage explicitly listed in QUALITY.md. This review does not assert that every submenu or every browser configuration was tested.
+The hosted application and official performance measurements are verified in QUALITY.md. Manual accessibility coverage remains explicitly limited there. This review does not assert that every submenu or every browser configuration was tested.

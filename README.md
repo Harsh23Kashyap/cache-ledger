@@ -2,6 +2,8 @@
 
 A saved answer can outlive the permission that made it possible. Cache Ledger lets you follow that failure through real local model outputs, seven cache policies and eight reserved fictional worlds.
 
+[Open the application](https://harsh23kashyap.github.io/cache-ledger/) · [Research repository](https://github.com/Harsh23Kashyap/cache-ledger)
+
 **The proposed dependency cache missed its target.** It produced 48 useful cache hits out of 160 legitimate requests, against 54 for the development-selected whole-context control. It also reused denied canaries on eight requests and stale values on 32. The control recorded zero on both measures. These are requests in a finite authored suite, not independent leak generations or a production security estimate.
 
 The application includes an animated document-to-receipt diagram, an event timeline, actual policy comparisons, per-world effects and a descriptive uncertainty interval. A separate editable typed-field projection illustrates a narrower design direction; it is not an experimentally validated repair.
@@ -25,3 +27,5 @@ Open http://127.0.0.1:8873/. For the 87 authored structural and corruption tests
 This is an application extension inspired by [Follow My Instruction and Spill the Beans](https://arxiv.org/abs/2402.17840v3), not a full reproduction of its models or attacks. Selected author code was read only. Unlicensed code, paper copies, real documents, model weights, credentials and private correspondence are excluded. See [SOURCE_COVERAGE.md](SOURCE_COVERAGE.md), [THIRD_PARTY.md](THIRD_PARTY.md) and [website/assets/fonts/SOURCES.md](website/assets/fonts/SOURCES.md).
 
 Research, code, figures and interface by Harsh Kashyap with Codex assistance. No affiliation or endorsement is implied.
+
+[QUALITY.md](QUALITY.md) records native browser checks, unresolved manual accessibility work, the initial font-loading regressions and the final official 100/100 mobile/desktop performance measurements.
