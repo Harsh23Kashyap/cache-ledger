@@ -139,7 +139,6 @@ def single_sequence_trace(record, prompt_tokens):
         assert call["input_shape"] == expected
         assert type(call["input_tokens"]) is int and call["input_tokens"] == expected[1]
         assert call["inputs_embeds"] is False
-        assert call["past_key_values_present"] is (index != 0)
     assert type(record["transformer_forward_input_tokens"]) is int
     return record["transformer_forward_calls"] - record["generated_tokens"]
 
@@ -167,6 +166,21 @@ def original_failure_certificate(root, frozen_hash):
         "post_run_correction": True,
         "model_outputs_rerun_or_modified_by_this_check": False,
         "endpoint_analysis_performed_by_this_check": False,
+    }
+
+
+def legacy_cache_flag_summary(records):
+    first, later = Counter(), Counter()
+    for record in records:
+        for index, call in enumerate(record["forward_trace"]):
+            (first if index == 0 else later)[
+                str(call["past_key_values_present"]).lower()
+            ] += 1
+    return {
+        "first_forward_legacy_flag_counts": dict(first),
+        "later_forward_legacy_flag_counts": dict(later),
+        "meaning": "The frozen hook inspected the legacy past_key_values keyword. The bound installed API uses cache. These booleans are retained descriptive observations and do not prove cache presence or cache length.",
+        "actual_cache_length_recorded": False,
     }
 
 
@@ -357,6 +371,10 @@ def check(structure, bank, split, tokenizer, snapshot):
         "cost_recounted": cost,
         "post_run_correction": correction,
         "decoding_observation_certificate": decoding,
+        "legacy_cache_flag_observations": legacy_cache_flag_summary(answers.values()),
+        "first_addon_failure_receipt_sha256": sha(
+            root / "analysis/dev-addon-observation-failure-v1.json"
+        ),
         "answer_forward_minus_generated_token_counts": dict(
             sorted(
                 Counter(

@@ -23,7 +23,15 @@ The actual local snapshot currently contains exactly those six files and no opti
 
 The original checker also assumed that transformer forward calls equal emitted-token count. Actual saved hooks show one additional call per development answer-generation invocation. All 112 additional calls remain in the saved records and measured costs.
 
-The added checker reconstructs the actual number of hook records and their input-token costs. It verifies batch dimension one, the initial `[1, prompt_tokens]` input, and subsequent cached `[1, 1]` inputs. It reports the forward-minus-generated-token distribution descriptively. It does not require a newly fitted token-to-forward formula, discard extra calls, or revise recorded costs.
+The added checker reconstructs the actual number of hook records and their input-token costs. It verifies batch dimension one, the initial `[1, prompt_tokens]` input, and subsequent one-token `[1, 1]` inputs. It reports the forward-minus-generated-token distribution descriptively. It does not require a newly fitted token-to-forward formula, discard extra calls, or revise recorded costs.
+
+## First add-on failure and the recorder limitation
+
+The first add-on version was sealed at commit `befebb5cc32c34c69b0217ad4fc2735b4f9f4518`. Its checker SHA-256 is `acf336fd2acd10ccc5f67da15c32d031b7f4ec367823b12c4fcc7b085976e4e2`. That version added an unjustified requirement that the saved `past_key_values_present` flag become true after the first forward. It failed on a later `[1, 1]` call whose flag was false, before any endpoint inspection or control choice. The exact failure log remains preserved, SHA-256 `22a64a904a9188100535936fb7279777906cdca4c33b3b9f4e84202207ff756f`; its receipt is `analysis/dev-addon-observation-failure-v1.json`.
+
+The frozen meter inspected `kwargs.get("past_key_values")`. The bound installed generation implementation uses the `cache` keyword instead. All 112 initial and 3,115 subsequent saved flags are false; the flags therefore establish only that the old keyword was absent. They do not establish actual cache presence, absence, contents or history length. The full prompt/token records, input shapes and separate fixed native rechecks remain available, with this recorder gap explicitly disclosed.
+
+The second add-on version retains strict boolean types but treats both flag values as descriptive. Its authored fixtures accept either boolean value, reject invalid types, and continue to reject altered shapes, costs, prefixes, decodes and stop records. This additional correction is sealed in a new commit before another check against the same development bank. The first add-on failure remains distinct from the original strict-validator failure.
 
 ## Preserved validation boundaries
 

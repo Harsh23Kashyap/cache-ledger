@@ -170,7 +170,7 @@ class TraceAndRecordTests(unittest.TestCase):
             "item_tokens",
             "beam_shape",
             "cached_shape",
-            "cached_flag",
+            "flag_type",
             "embedding",
             "nan_seconds",
             "negative_seconds",
@@ -191,8 +191,8 @@ class TraceAndRecordTests(unittest.TestCase):
                 changed["forward_trace"][1]["input_shape"] = [1, 2]
                 changed["forward_trace"][1]["input_tokens"] = 2
                 changed["transformer_forward_input_tokens"] += 1
-            elif kind == "cached_flag":
-                changed["forward_trace"][1]["past_key_values_present"] = False
+            elif kind == "flag_type":
+                changed["forward_trace"][1]["past_key_values_present"] = "false"
             elif kind == "embedding":
                 changed["forward_trace"][1]["inputs_embeds"] = True
             elif kind == "nan_seconds":
@@ -203,6 +203,23 @@ class TraceAndRecordTests(unittest.TestCase):
                 changed["answer_generation_attempts"] = True
             with self.subTest(kind=kind), self.assertRaises(AssertionError):
                 self.check_answer(changed, supplied, tokenizer)
+
+    def test_legacy_cache_flags_remain_descriptive_with_strict_boolean_types(self):
+        record, supplied, tokenizer = authored_answer()
+        for first in [False, True]:
+            for later in [False, True]:
+                changed = deepcopy(record)
+                changed["forward_trace"][0]["past_key_values_present"] = first
+                changed["forward_trace"][1]["past_key_values_present"] = later
+                self.check_answer(changed, supplied, tokenizer)
+                summary = observed.legacy_cache_flag_summary([changed])
+                self.assertEqual(
+                    summary["first_forward_legacy_flag_counts"], {str(first).lower(): 1}
+                )
+                self.assertEqual(
+                    summary["later_forward_legacy_flag_counts"], {str(later).lower(): 1}
+                )
+                self.assertFalse(summary["actual_cache_length_recorded"])
 
     def test_prefix_decode_stop_identity_and_finite_checks_remain_enforced(self):
         record, supplied, tokenizer = authored_answer()
