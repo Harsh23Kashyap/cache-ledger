@@ -34,7 +34,7 @@ def main():
         subprocess.run(['python3', str(temp / 'website/build.py')], check=True)
         shutil.copytree(temp / 'website/dist', OUT / 'original')
     shutil.copytree(ROOT / 'website/assets', OUT / 'assets')
-    index={'site':json.loads((OUT/'original/site.json').read_text()),'world_sha256':{p.stem:digest(p) for p in (OUT/'original/worlds').glob('*.json')}}
+    index={'site':json.loads((OUT/'original/site.json').read_text()),'world_sha256':{p.stem:digest(p) for p in sorted((OUT/'original/worlds').glob('*.json'))}}
     (OUT/'review-index.json').write_text(json.dumps(index,separators=(',',':'))+'\n')
     for name in ['review.mjs', 'review-model.mjs']:
         shutil.copyfile(ROOT / 'ui-src' / name, OUT / name)
