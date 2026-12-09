@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Verify copy edits and prepare original study inputs
+        run: python3 presentation/check_copy_inputs.py
       - uses: actions/setup-python@v6
         with:
           python-version: '3.14'
