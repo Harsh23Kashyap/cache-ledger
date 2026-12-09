@@ -6,6 +6,8 @@ def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT)
 def digest(data):return hashlib.sha256(data).hexdigest()
 def main():
  record=json.loads((ROOT/'presentation/source-copy-edits.json').read_text());baseline=record['baseline']
+ present=subprocess.run(['git','cat-file','-e',baseline+'^{commit}'],cwd=ROOT,capture_output=True)
+ if present.returncode:subprocess.run(['git','fetch','--depth=1','origin',baseline],cwd=ROOT,check=True)
  changed=set(git('diff','--name-only',baseline,'HEAD').decode().splitlines())
  allowed=set(record['files'])|{'presentation/copy_edit.py','presentation/check_copy_inputs.py','presentation/source-copy-edits.json',record['workflow']}
  assert changed<=allowed, 'Unreviewed changes: '+repr(changed-allowed)
