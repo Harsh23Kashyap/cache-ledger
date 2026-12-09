@@ -26,6 +26,8 @@ jobs:
         run: python3 presentation/version_site.py site-v2
       - name: Remove development credits and verify presentation files
         run: python3 presentation/presentation_cleanup.py site-v2
+      - name: Edit interface copy without changing saved records
+        run: python3 presentation/copy_edit.py site-v2
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: site-v2

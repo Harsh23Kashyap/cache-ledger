@@ -26,6 +26,6 @@ Open http://127.0.0.1:8873/. For the 87 authored structural and corruption tests
 
 This is an application extension inspired by [Follow My Instruction and Spill the Beans](https://arxiv.org/abs/2402.17840v3), not a full reproduction of its models or attacks. Selected author code was read only. Unlicensed code, paper copies, real documents, model weights, credentials and private correspondence are excluded. See [SOURCE_COVERAGE.md](SOURCE_COVERAGE.md), [THIRD_PARTY.md](THIRD_PARTY.md) and [website/assets/fonts/SOURCES.md](website/assets/fonts/SOURCES.md).
 
-Research, code, figures and interface by Harsh Kashyap with Codex assistance. No affiliation or endorsement is implied.
+Research, code, figures and interface by Harsh Kashyap. No affiliation or endorsement is implied.
 
 [QUALITY.md](QUALITY.md) records native browser checks, unresolved manual accessibility work, the initial font-loading regressions and the final official 100/100 mobile/desktop performance measurements.
