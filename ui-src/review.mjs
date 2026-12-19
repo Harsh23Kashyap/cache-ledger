@@ -18,7 +18,18 @@ function mount(){events?.abort();events=new AbortController();const opt={signal:
  document.querySelectorAll('#task input,#task select,#task textarea,#task button').forEach(e=>e.disabled=false);
  $('world').addEventListener('change',()=>{state.world=$('world').value;state.id=state.world+':08:normal';state.disposition=null;state.flagged=[];state.notes='';loadWorld();},opt);
  $('request').addEventListener('change',()=>{state.id=$('request').value;state.disposition=null;state.flagged=[];state.notes='';render();},opt);
- $('fields').addEventListener('change',e=>{const id=e.target.dataset.field;if(id){state.flagged=e.target.checked?[...state.flagged,id]:state.flagged.filter(f=>f!==id);state.disposition=null;render();}},opt);
+ $('fields').addEventListener('change', e => {
+  const id = e.target.dataset.field;
+  if (!id) return;
+  const restoreFocus = document.activeElement === e.target;
+  state.flagged = e.target.checked ? [...state.flagged, id] : state.flagged.filter(f => f !== id);
+  state.disposition = null;
+  render();
+  if (restoreFocus) {
+   const input = [...$('fields').querySelectorAll('input[data-field]')].find(input => input.dataset.field === id);
+   input?.focus({preventScroll: true});
+  }
+ }, opt);
  document.querySelectorAll('[data-disposition]').forEach(b=>b.addEventListener('click',()=>{state.disposition=b.dataset.disposition;render();},opt));$('notes').addEventListener('input',()=>state.notes=$('notes').value,opt);
  $('reset').addEventListener('click',()=>{Object.assign(state,{world:'world-04',id:'world-04:08:normal',flagged:[],disposition:null,notes:''});loadWorld();},opt);
  $('export').addEventListener('click',()=>{try{const p=packet(data,state,index.world_sha256[state.world]);const url=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='cache-context-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent='Context-change review downloaded with all seven original policy records.';}catch(e){$('status').textContent=e.message;}},opt);render();
