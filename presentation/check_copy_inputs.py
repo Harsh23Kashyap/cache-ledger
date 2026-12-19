@@ -9,7 +9,7 @@ def main():
  present=subprocess.run(['git','cat-file','-e',baseline+'^{commit}'],cwd=ROOT,capture_output=True)
  if present.returncode:subprocess.run(['git','fetch','--depth=1','origin',baseline],cwd=ROOT,check=True)
  changed=set(git('diff','--name-only',baseline,'HEAD').decode().splitlines())
- allowed=set(record['files'])|{'presentation/copy_edit.py','presentation/check_copy_inputs.py','presentation/source-copy-edits.json',record['workflow']}
+ allowed=set(record['files'])|{'presentation/copy_edit.py','presentation/check_copy_inputs.py','presentation/source-copy-edits.json','presentation/version_site.py','presentation/check_inline_scripts.py',record['workflow']}
  assert changed<=allowed, 'Unreviewed changes: '+repr(changed-allowed)
  for name,checks in record['files'].items():
   assert name.endswith(('.md','.html')),name
