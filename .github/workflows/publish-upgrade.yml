@@ -6,7 +6,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: study-validation-${{ github.workflow }}
   cancel-in-progress: false
 jobs:
   build:
