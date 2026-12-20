@@ -137,7 +137,7 @@ def main():
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)
     # Only file inventories are refreshed; scientific records are never edited.
-    for path in sorted(root.rglob('*manifest*.json'),key=lambda p:len(p.parts),reverse=True):
+    for path in sorted(root.rglob('*manifest*.json'),key=lambda p:(-len(p.parts),p.name=='presentation-manifest.json',p.name)):
         try: data=json.loads(path.read_text())
         except (ValueError,UnicodeDecodeError): continue
         files=data.get('files',data) if isinstance(data,dict) else None
