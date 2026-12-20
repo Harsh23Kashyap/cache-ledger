@@ -106,6 +106,24 @@ class CopyEditor(HTMLParser):
         for start,end,text in reversed(self.edits): result=result[:start]+text+result[end:]
         return result
 
+class FocusHead(HTMLParser):
+    def __init__(self, source):
+        super().__init__(); self.lines=[0]+[m.end() for m in re.finditer('\n',source)]; self.head_end=None
+    def handle_starttag(self, tag, attrs):
+        if self.head_end is None and tag in ('body','main','header','nav','section','div','h1','p','form','button'):
+            line,col=self.getpos(); self.head_end=self.lines[line-1]+col
+    def handle_endtag(self, tag):
+        if tag=='head' and self.head_end is None:
+            line,col=self.getpos(); self.head_end=self.lines[line-1]+col
+
+def visible_focus(source):
+    if 'id="study-focus-visibility"' in source: return source
+    parser=FocusHead(source); parser.feed(source)
+    # Redirect-only index files have no interactive surface.
+    if parser.head_end is None: return source
+    style='<style id="study-focus-visibility">\n@layer study-focus-visibility {\n  :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {\n    outline: 2px solid #ffffff !important;\n    outline-offset: 2px !important;\n    box-shadow: 0 0 0 4px #24342d !important;\n  }\n}\n</style>\n'
+    return source[:parser.head_end]+style+source[parser.head_end:]
+
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def main():
@@ -114,6 +132,7 @@ def main():
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
+        if path.name == "index.html": new=visible_focus(new)
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)
@@ -127,5 +146,5 @@ def main():
         if any(k.endswith('.html') for k in files):
             for name in files: files[name]=digest(path.parent/name)
             path.write_text(json.dumps(data,indent=2)+'\n')
-    print(json.dumps({'html_changes':changes,'scope':'Reviewed text edits only; scripts, data, figures, controls and research numbers preserved.'}))
+    print(json.dumps({'html_changes':changes,'scope':'Reviewed interface copy, contrast and keyboard focus; research records and calculations preserved.'}))
 if __name__=='__main__': main()
