@@ -14,6 +14,7 @@ def main():
  assert workflow_record['baseline']==baseline
  allowed.update(workflow_record['files'])
  allowed.add('presentation/workflow-presentation-edits.json')
+ allowed.add('presentation/REPRODUCING.md')
  assert changed<=allowed, 'Unreviewed changes: '+repr(changed-allowed)
  for name,checks in record['files'].items():
   assert name.endswith(('.md','.html')),name

@@ -16,6 +16,9 @@ Read [FINDINGS.md](FINDINGS.md) for the results and limits, [VALIDATION.md](VALI
 
 The static build and independent 1,344-row website check use Python's standard library and Node for JavaScript syntax checking. They make no inference requests:
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 python3 website/build.py
 python3 website/check.py
